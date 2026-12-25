@@ -37,7 +37,10 @@ def form(title, fields):
     bb.accepted.connect(d.accept)
     bb.rejected.connect(d.reject)
     f.addRow(bb)
-    return d.exec() == QDialog.Accepted
+    ok = d.exec() == QDialog.Accepted
+    for _, w in fields:
+        w.setParent(None)
+    return ok
 
 class Table(QTableWidget):
     def __init__(self, headers):
